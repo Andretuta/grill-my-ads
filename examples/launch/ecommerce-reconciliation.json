@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "account": {
+    "id": "1000000001",
+    "currency": "BRL",
+    "timezone": "UTC"
+  },
+  "scope": "reconciliation",
+  "complete": true,
+  "observed_at": "2026-11-19T12:00:09+00:00",
+  "objects": [
+    {
+      "id": "120",
+      "kind": "ad_set",
+      "account_id": "1000000001",
+      "parent_id": "110",
+      "name": "Demo site c01",
+      "status": "PAUSED",
+      "settings": {
+        "start_at": "2027-01-01T00:00:00+00:00",
+        "end_at": "2027-01-08T00:00:00+00:00",
+        "budget": null,
+        "optimization_goal": "OFFSITE_CONVERSIONS",
+        "targeting": {
+          "countries": [
+            "BR"
+          ],
+          "age_min": 21
+        },
+        "placements": {
+          "mode": "manual",
+          "groups": [
+            "feed",
+            "reels"
+          ]
+        },
+        "destination": {
+          "type": "website",
+          "url": "https://example.com/products/caneca",
+          "dataset_id": "1000000002",
+          "event": "Purchase"
+        }
+      }
+    }
+  ],
+  "previews": [],
+  "lookup": {
+    "kind": "ad_set",
+    "account_id": "1000000001",
+    "parent_id": "110",
+    "name": "Demo site c01"
+  }
+}

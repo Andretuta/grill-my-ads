@@ -1,0 +1,40 @@
+{
+  "account": {"id": "1000000001", "currency": "BRL", "timezone": "UTC"},
+  "campaign_name": "Demo WhatsApp cloud c03",
+  "objective": "OUTCOME_ENGAGEMENT",
+  "special_ad_categories": [],
+  "budget": {
+    "allocation": "ABO",
+    "type": "daily",
+    "amount": 40.00,
+    "approved_total": 280.00,
+    "hard_total": false
+  },
+  "schedule": {"start_at": "2027-01-01T00:00:00+00:00", "end_at": "2027-01-08T00:00:00+00:00"},
+  "ad_set_name": "Demo lead chat cloud c03",
+  "optimization_goal": "CONVERSATIONS",
+  "targeting": {"countries": ["BR"], "age_min": 21},
+  "placements": {"mode": "manual", "groups": ["stories"]},
+  "destination": {
+    "type": "whatsapp",
+    "page_id": "1000000003",
+    "whatsapp_asset_id": "1000000004",
+    "whatsapp_mode": "cloud_api"
+  },
+  "creative": {
+    "name": "Demo atendimento cloud c03",
+    "page_id": "1000000003",
+    "copy": {"primary": "Fale com nossa equipe no WhatsApp.", "cta": "WHATSAPP_MESSAGE"},
+    "creative_enhancements_policy": "opt_out_all",
+    "media": [{"type": "image", "format": "9:16", "asset_id": "demo-story"}]
+  },
+  "ad_name": "Demo atendimento cloud c03",
+  "measurement": {
+    "linked_destination": {"state": "verified", "evidence_ref": "fixture/linked_destination"},
+    "conversation_test": {"state": "verified", "evidence_ref": "fixture/conversation_test"},
+    "follow_up": {"state": "verified", "evidence_ref": "fixture/follow_up"},
+    "qualified_lead_and_sales": {"state": "verified", "evidence_ref": "fixture/qualified_lead_and_sales"},
+    "ctwa_clid_capture": {"state": "verified", "evidence_ref": "fixture/ctwa_clid_webhook"},
+    "template_24_72h_ready": {"state": "verified", "evidence_ref": "fixture/template_24_72h"}
+  }
+}

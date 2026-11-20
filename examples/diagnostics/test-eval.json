@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment_name": "Teste A/B de gancho — Kit de potes (fictício)",
+  "metric_name": "Taxa de compra confirmada no checkout",
+  "end": "2026-11-15",
+  "conversion_lag_days": 7,
+  "timezone": "America/Sao_Paulo",
+  "captured_at": "2026-11-24T10:00:00-03:00",
+  "alpha": 0.05,
+  "srm_alpha": 0.01,
+  "minimum_conversions_per_arm": 20,
+  "control": {
+    "name": "A · abrir com o produto na bancada",
+    "assigned_or_exposed": 2500,
+    "conversions": 75,
+    "expected_split": 0.5,
+    "spend": "1050.00",
+    "revenue": "11250.00"
+  },
+  "variants": [
+    {
+      "name": "B · abrir com a prateleira organizada",
+      "assigned_or_exposed": 2520,
+      "conversions": 106,
+      "expected_split": 0.5,
+      "spend": "1050.00",
+      "revenue": "15900.00"
+    }
+  ]
+}

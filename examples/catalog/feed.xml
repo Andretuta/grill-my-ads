@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Casa Exemplo - Catalogo DPA</title>
+    <link>https://shop.example.com</link>
+    <description>Feed ficticio no formato RSS/Google Merchant para Meta Commerce Catalog</description>
+    <item>
+      <g:id>SKU-001</g:id>
+      <g:title>Caneca Termica 450ml Preta</g:title>
+      <g:description>Caneca termica em aco inox parede dupla com tampa vedada</g:description>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>119.90 BRL</g:price>
+      <g:link>https://shop.example.com/products/sku-001</g:link>
+      <g:image_link>https://cdn.example.com/images/sku-001.jpg</g:image_link>
+      <g:brand>Casa Exemplo</g:brand>
+      <g:gtin>7890000000011</g:gtin>
+    </item>
+    <item>
+      <g:id>SKU-002</g:id>
+      <g:title>Caneca Termica 450ml Areia</g:title>
+      <g:description>Caneca termica em aco inox parede dupla acabamento fosco</g:description>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>119.90 BRL</g:price>
+      <g:link>https://shop.example.com/products/sku-002</g:link>
+      <g:image_link>https://cdn.example.com/images/sku-002.jpg</g:image_link>
+      <g:brand>Casa Exemplo</g:brand>
+      <g:gtin>7890000000028</g:gtin>
+    </item>
+    <item>
+      <g:id>SKU-003</g:id>
+      <g:title>Garrafa Termica 750ml Verde</g:title>
+      <g:description>Garrafa termica inox para agua gelada por 24 horas</g:description>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>159.90 BRL</g:price>
+      <g:link>https://shop.example.com/products/sku-003</g:link>
+      <g:image_link>https://cdn.example.com/images/sku-003.jpg</g:image_link>
+      <g:brand>Casa Exemplo</g:brand>
+      <g:gtin>7890000000035</g:gtin>
+    </item>
+    <item>
+      <g:id>SKU-004</g:id>
+      <g:title>Prensa Francesa 600ml Vidro</g:title>
+      <g:description>Cafeteira prensa francesa em vidro borossilicato com filtro duplo</g:description>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>189.90 BRL</g:price>
+      <g:link>https://shop.example.com/products/sku-004</g:link>
+      <g:image_link>https://cdn.example.com/images/sku-004.jpg</g:image_link>
+      <g:brand>Casa Exemplo</g:brand>
+      <g:gtin>7890000000042</g:gtin>
+    </item>
+    <item>
+      <g:id>SKU-010</g:id>
+      <g:title>Kit Cafe Presente Completo</g:title>
+      <g:description>Kit com prensa francesa duas xicaras e moedor manual em caixa presente</g:description>
+      <g:availability>out of stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>429.90 BRL</g:price>
+      <g:link>https://shop.example.com/products/sku-010</g:link>
+      <g:image_link>https://cdn.example.com/images/sku-010.jpg</g:image_link>
+      <g:brand>Casa Exemplo</g:brand>
+      <g:gtin>7890000000103</g:gtin>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,43 @@
+{
+  "account": {"id": "1000000001", "currency": "BRL", "timezone": "UTC"},
+  "campaign_name": "Demo ecommerce c01",
+  "objective": "OUTCOME_SALES",
+  "special_ad_categories": [],
+  "budget": {
+    "allocation": "CBO",
+    "type": "total",
+    "amount": 350.00,
+    "approved_total": 350.00,
+    "hard_total": true
+  },
+  "schedule": {"start_at": "2027-01-01T00:00:00+00:00", "end_at": "2027-01-08T00:00:00+00:00"},
+  "ad_set_name": "Demo site c01",
+  "optimization_goal": "OFFSITE_CONVERSIONS",
+  "targeting": {"countries": ["BR"], "age_min": 21},
+  "placements": {"mode": "manual", "groups": ["feed", "reels"]},
+  "destination": {
+    "type": "website",
+    "url": "https://example.com/products/caneca",
+    "dataset_id": "1000000002",
+    "event": "Purchase"
+  },
+  "creative": {
+    "name": "Demo caneca creative c01",
+    "page_id": "1000000003",
+    "copy": {"primary": "Conheca a caneca de ceramica.", "headline": "Caneca de ceramica", "cta": "SHOP_NOW"},
+    "creative_enhancements_policy": "opt_out_all",
+    "media": [
+      {"type": "image", "format": "4:5", "asset_id": "demo-image"},
+      {"type": "video", "format": "9:16", "asset_id": "demo-video"}
+    ]
+  },
+  "ad_name": "Demo caneca c01",
+  "measurement": {
+    "event_source": "browser_and_server",
+    "utm_capture": {"state": "verified", "evidence_ref": "fixture/utm_capture"},
+    "event_test": {"state": "verified", "evidence_ref": "fixture/event_test"},
+    "deduplication": {"state": "verified", "evidence_ref": "fixture/deduplication"},
+    "value_currency": {"state": "verified", "evidence_ref": "fixture/value_currency"},
+    "payment_confirmed_trigger": {"state": "verified", "evidence_ref": "fixture/payment_confirmed_trigger"}
+  }
+}

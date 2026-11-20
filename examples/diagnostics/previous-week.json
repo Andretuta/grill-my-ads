@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "account_id": "conta-ficticia-001",
+  "source": "Meta Insights, exportação fictícia",
+  "currency": "BRL",
+  "timezone": "America/Sao_Paulo",
+  "start": "2026-10-26",
+  "end": "2026-11-01",
+  "captured_at": "2026-11-19T12:00:00-03:00",
+  "lag_days": 7,
+  "complete": true,
+  "report_time_basis": "impression_date",
+  "filters": {"country": "BR", "campaign_ids": ["demo-site", "demo-whatsapp"]},
+  "breakdown": "placement",
+  "goals": {
+    "compras_site": {
+      "objective": "Sales",
+      "event": "Purchase",
+      "attribution_window": "7d_click",
+      "minimum_impressions": 10000,
+      "minimum_results": 20,
+      "target_cpa": "55.00",
+      "target_roas": "4.5"
+    },
+    "conversas_whatsapp": {
+      "objective": "Engagement",
+      "event": "messaging_conversation_started",
+      "attribution_window": "7d_click",
+      "minimum_impressions": 10000,
+      "minimum_results": 30,
+      "target_cpa": "8.00"
+    }
+  },
+  "delivery": [
+    {"goal": "compras_site", "platform": "instagram", "placement": "reels", "spend": 1200, "impressions": 60000, "link_clicks": 750, "results": 30, "attributed_revenue": 7500},
+    {"goal": "compras_site", "platform": "facebook", "placement": "feed", "spend": 800, "impressions": 40000, "link_clicks": 250, "results": 10, "attributed_revenue": 2500},
+    {"goal": "conversas_whatsapp", "platform": "instagram", "placement": "stories", "spend": 900, "impressions": 50000, "link_clicks": 650, "results": 100}
+  ],
+  "crm": {
+    "source": "CRM fictício",
+    "captured_at": "2026-11-20T09:00:00-03:00",
+    "complete": true,
+    "lag_days": 10,
+    "cohort_basis": "Dia de início da conversa no fuso do relatório",
+    "filters": {"channel": "whatsapp", "campaign_ids": ["demo-whatsapp"]},
+    "stage_definitions": {
+      "conversations": "Conversas únicas registradas",
+      "qualified_leads": "Contatos que confirmaram necessidade e orçamento",
+      "opportunities": "Contatos qualificados com orçamento enviado",
+      "sales": "Pedidos pagos"
+    },
+    "rows": [
+      {"goal": "conversas_whatsapp", "conversations": 90, "qualified_leads": 25, "opportunities": 16, "sales": 9, "revenue": 4500}
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 # Product context — <Product name>
-<!-- Written by /grill-my-ads (interview or repo read). Read first by every later run, audit and roi. -->
+<!-- Written by /grill-my-ads when saved to a user-agreed path (interview or opt-in --repo read). Read in later runs only with --repo or explicit user permission. -->
 <!-- Mark each field: (confirmed) · (from repo: <file>) · (needs confirmation) -->
 
 Updated: YYYY-MM-DD
@@ -14,6 +14,8 @@ Updated: YYYY-MM-DD
 | Primary business result | sale / lead / message / install / signup / member |
 | Where conversion happens | site checkout / WhatsApp / DM / form / app / store |
 | Success target | target CPA ___ · volume ___/month · ROAS ___ |
+| Result source and timing | Checkout or CRM, qualified stage, typical delay and date basis |
+| Join key | Account + ad ID where available, fallback and known limitations |
 | Breakeven ROAS | `roi.py breakeven --margin` → |
 
 ## Customer
@@ -65,3 +67,5 @@ Updated: YYYY-MM-DD
 | Page speed (mobile) | |
 | UTM template | `utm.py` |
 | Events (pixel/CAPI) | |
+| Test evidence | pending / configured / verified and source/date |
+| Chat and CRM process | reply owner, qualification rule, opportunity and sale stages |

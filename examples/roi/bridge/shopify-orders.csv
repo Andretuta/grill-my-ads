@@ -1,0 +1,5 @@
+Name,Financial Status,Landing site,Total
+#1001,paid,https://shop.example/offer?utm_source=ig&meta_ad_id=20101,$149.50
+#1002,paid,https://shop.example/offer?utm_source=fb&meta_ad_id=20101,$149.50
+#1003,pending,https://shop.example/offer?utm_source=fb&meta_ad_id=20101,$149.50
+#1004,paid,https://shop.example/offer?utm_source=ig&meta_ad_id=20102,$99.00

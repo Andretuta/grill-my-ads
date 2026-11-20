@@ -1,0 +1,22 @@
+{
+  "delimiter": ";",
+  "decimal": ",",
+  "columns": {
+    "account_id": "ID da conta",
+    "ad_id": "ID do anúncio",
+    "ad_name": "Nome do anúncio",
+    "spend": "Valor usado"
+  },
+  "constants": {
+    "source": "Meta Ads (fictício)",
+    "currency": "BRL",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-07",
+    "timezone": "America/Sao_Paulo",
+    "event": "whatsapp_sale",
+    "attribution_window": "7d_click",
+    "extracted_at": "2026-11-16T10:00:00-03:00",
+    "granularity": "summary",
+    "spend_basis": "media_exclusive"
+  }
+}

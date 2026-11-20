@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "max_size_bytes": 5000000,
+  "concepts": [
+    {
+      "name": "Organização da bancada em três passos",
+      "angle": "Demonstração para quem tem pouco espaço",
+      "hook": "Veja tudo à mão sem ocupar a bancada inteira.",
+      "promise": "Mostra como separar e empilhar os potes do kit.",
+      "proof": "Demonstração do encaixe em uma prateleira.",
+      "destination": "Página do kit de potes",
+      "asset_origin": "Clipe sintético local para exercitar a inspeção de metadados.",
+      "placements": ["reels", "stories", "feed"],
+      "videos": {
+        "9:16": "media/demo-9x16.mp4"
+      },
+      "copy": "O kit inclui quatro potes empilháveis. Veja as medidas na página.",
+      "captions": "Últimas 3 unidades! Confira os quatro tamanhos.",
+      "on_screen_text": "Kit com quatro potes. Confira as medidas."
+    }
+  ]
+}

@@ -2,11 +2,13 @@
 
 Fictional repo: `snapinvoice/`, a Next.js app that turns a photo of a receipt into an invoice.
 
+> **Opt-in & explicit save paths:** `--repo` runs only when the user passes `--repo` or explicitly asks to read project files (never automatically). Extracted context files and briefs are saved only to a user-provided or explicitly agreed path.
+
 **User:** /grill-my-ads --repo
 
-**Claude:** Reading `snapinvoice` (Next.js) — skipping `.env`, keys and build output.
+**Assistant:** Reading `snapinvoice` (Next.js) — skipping `.env`, keys, secrets and build output (per [read-repo.md](../references/read-repo.md)).
 
-**Claude (after read-repo.md)**: Here's what I took from the code:
+**Assistant (after inspecting public-facing copy and product flow):** Here's what I inferred from the code:
 
 | Field | Inferred | Source |
 |---|---|---|
@@ -19,27 +21,34 @@ Fictional repo: `snapinvoice/`, a Next.js app that turns a photo of a receipt in
 
 **Round 1 (confirm inferences + gaps)**
 
-❓ **Q1** - **Inferences**: is everything above correct? Is "12,000 invoices" current and provable?
+❓ **Q1** - **Inferences & save path**: is everything above correct? Is "12,000 invoices" current and provable? And if you want me to save the product-context summary (from [product-context.template.md](../assets/product-context.template.md)) and brief, which folder/path should I use?
 
-➡️ Keep the 12k claim only if you can show it on request. Otherwise use "thousands".
-
----
-
-❓ **Q2** - **Result**: trial signups (CompleteRegistration) or paid conversions?
-
-➡️ Trial signups. That gives enough events to exit learning; we'll measure paid conversions with `/grill-my-ads roi`.
+➡️ Keep the 12k claim only if you can show proof on request; otherwise use "thousands". Tell me your preferred path (for example `./marketing/snapinvoice-launch/`) or say "don't save files".
 
 ---
 
-❓ **Q3** - **Creative**: do you have video? If not, I can render a 15s 9:16 product video from the repo (brag pipeline: Node + ffmpeg).
+❓ **Q2** - **Result**: trial signups (`CompleteRegistration`) or paid subscriptions?
+
+➡️ Trial signups if you monitor trial-to-paid conversion and store `meta_ad_id` on the signup record; we'll reconcile paid conversions with `/grill-my-ads roi` using that attribution key.
+
+---
+
+❓ **Q3** - **Creative**: do you have video? If not, I can render a 15s 9:16 product video from the repo (brag pipeline: Node + ffmpeg) or write a UGC script if rendering dependencies aren't available.
 
 ➡️ Generate it. A real-UI demo with the hook "Receipt photo → invoice in 10s" fits the product.
 
-**…grill continues; then Phase 4 runs video-brag.md:**
+**…grill continues (user confirms inferences and agrees on `./marketing/snapinvoice-launch/` for saving context/brief); then Phase 4 runs [video-brag.md](../references/video-brag.md):**
 ```
 /brag --format vertical --duration 15 --tone app-store
 Direction for a Meta ad: hook = "Receipt photo → invoice in 10s" in first 2s, show upload → auto-filled
 fields → Send, end card = "Free 14 days" + "Start free". Big captions, text in central 4:5 safe area.
-No real customer names or internal URLs on screen.
+No real customer names, secrets, or internal URLs on screen.
 ```
-→ `brag-output/brag.mp4` (9:16) + `ffmpeg … crop=1080:1350` → `brag-4x5.mp4` → upload → `placement_videos`.
+
+Then prepare the proportional 4:5 feed cut, run local creative QA + policy lint, review the crop and safe zones visually, confirm `self_ai_disclosure` with the advertiser, and upload as `placement_videos`:
+```bash
+ffmpeg -i brag-output/brag.mp4 -vf "scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,setsar=1" brag-output/brag-4x5.mp4
+python scripts/creative_qa.py --manifest ./marketing/snapinvoice-launch/creative.json
+python scripts/policy_lint.py --file ./marketing/snapinvoice-launch/copy.txt
+```
+→ Upload 9:16 + 4:5 → `placement_videos` → save confirmed product context and brief to the user-agreed path `./marketing/snapinvoice-launch/`.

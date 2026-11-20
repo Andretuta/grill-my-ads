@@ -16,75 +16,68 @@
 
 ---
 
-## Why
-
-Most ad money is lost before the first impression: wrong objective, no margin math, a homepage as destination, five copies of the same creative. `grill-my-ads` interviews you like a senior media buyer *before* spending a cent, does the research itself, and only then builds the campaign.
-
 ## What it does
 
-| Command | What happens |
+| Command | Result |
 |---|---|
-| `/grill-my-ads` | Grills you in rounds (numbered questions, each with a recommended answer) → researches the most viable objective/destination → writes 3–5 genuinely different concepts → uses your photos/videos or writes a UGC video script → builds campaign, ad set, creatives and ads **as drafts** → shows previews → publishes **only on explicit "ok"** |
-| `/grill-my-ads --repo` | Same flow, but first reads the current project (landing page, pricing, routes, real user flow) to prefill the interview and render a product video from the code (via [brag](https://github.com/latent-spaces/brag)). **Only when you ask** — the default never touches your files |
-| `/grill-my-ads audit` | Read-only account audit: ~40 checks (pixel/CAPI, creative diversity & fatigue, structure, audience, compliance) → 0–100 score, A–F grade, quick wins |
-| `/grill-my-ads roi` | Joins Meta spend with **your** business data (orders, qualified leads, retained members) → real CPA, ROAS vs breakeven ROAS, profit, and a SCALE / KEEP / CUT verdict per ad |
+| `/grill-my-ads plan` | Guided interview, unit economics, destination comparison, creative concepts and a validated local plan. Works without a connector. |
+| `/grill-my-ads` or `create` | Reviews the plan, creates paused objects, matches the drafts to the approval, and presents previews for a separate activation decision. |
+| `/grill-my-ads --repo` | Adds explicit project discovery, with an optional product demo video from the codebase. |
+| `/grill-my-ads doctor` | Checks the runtime, available connector features and visibility of native rules. |
+| `/grill-my-ads audit` | Shows account evidence, coverage, a score when supportable, and prioritized fixes. |
+| `/grill-my-ads roi` | Reconciles Meta spend with checkout or CRM data and reports the quality of the match alongside metrics. |
+| `/grill-my-ads report` or `test` | Compares equivalent periods, reviews creative and CRM stages, or plans a test with explicit evidence criteria. |
 
-### Highlights
-- **Facts it looks up, decisions you make.** Account, Page, IG, pixel, history → fetched via MCP. Budget, offer, approval → asked.
-- **Works for any product.** The interview alone is enough — coffee, courses, local services, SaaS.
-- **Repo → ad, opt-in.** With `--repo` it reads your landing page, pricing, routes and real user flow; never `.env`, keys or secrets. Without it, it never reads your files.
-- **Video creatives.** Uses your media, writes a UGC script, or (with `--repo`) renders a 9:16 + 4:5 product video from the codebase.
-- **Safety first.** Draft/PAUSED by default, pause-never-delete, never infers budget, never invents interest IDs, ≤20% budget steps, policy linter on every line of copy, AI-disclosure always asked.
-- **Up to date (2026).** Advantage+ unification, Andromeda creative diversity, Jan-2026 attribution window removal, Brazil's 12.15% ad-tax pass-through, LGPD/GDPR notes.
+The interview starts with the advertiser's business result and how to measure it. Website, instant form and WhatsApp each have an evidence checklist. Market benchmarks provide context. The plan, draft snapshot and journal record which objects and budget were reviewed.
 
-## Requirements
+## Install and run
 
-- [Claude Code](https://claude.com/claude-code) or Claude.ai (Customize → Skills)
-- The official **Meta Ads MCP** connected: `https://mcp.facebook.com/ads`
-- Python 3.9+ (for the helper scripts, stdlib only)
-- Optional, for video: Node 18+, ffmpeg and the [brag](https://github.com/latent-spaces/brag) skill
+For Claude Code, clone into your skill folder.
 
-## Install
-
-**Claude Code**
 ```bash
 git clone https://github.com/Andretuta/grill-my-ads ~/.claude/skills/grill-my-ads
 ```
 
-**Claude.ai** — download the repo as ZIP and upload it in *Customize → Skills*.
+For Claude.ai, upload a ZIP of the skill under Customize → Skills. For Codex, put the folder containing `SKILL.md` in a supported skill directory, such as `~/.agents/skills/grill-my-ads`, and invoke `$grill-my-ads`. Confirm the skill is discoverable in your client.
 
-Then just say `/grill-my-ads` (or "grill me about my ad"). Inside a code project, use `/grill-my-ads --repo` to build the ad from the code.
+Scripts use Python 3.9+ and the standard library. Connect the [official Meta Ads MCP](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started) to query or change an account. Optional media analysis uses `ffprobe`. Repo video generation uses [brag](https://github.com/latent-spaces/brag), Node and FFmpeg. See [plan and launch](references/plan-and-launch.md) for contracts, credentials handling and the activation flow.
 
-## Helper scripts
+## Scripts and examples
 
-All stdlib Python, each with `--selftest`.
-
-| Script | Example |
+| Area | Included tools (24 CLI scripts) |
 |---|---|
-| `scripts/budget.py` | `python scripts/budget.py min --cpa 40` → min daily budget to exit learning, in cents too |
-| `scripts/policy_lint.py` | `python scripts/policy_lint.py --file copy.txt` → flags personal attributes, guarantees, before/after… (EN + PT) |
-| `scripts/audit_score.py` | `python scripts/audit_score.py checks.json` → weighted score + grade + quick wins |
-| `scripts/roi.py` | `python scripts/roi.py report --meta meta.csv --biz biz.csv --margin 0.45 --tax 0.1215` |
-| `scripts/utm.py` | `python scripts/utm.py example.com/offer` → standard Meta UTM template |
+| Plan and launch | `doctor.py`, `plan_builder.py`, `preflight.py`, `snapshot_adapter.py`, `draft_diff.py`, `run_journal.py` |
+| Business measurement and pacing | `meta_export_bridge.py`, `normalize_csv.py`, `roi.py`, `audit_score.py`, `budget.py`, `budget_pacing.py`, `unit_economics.py` |
+| Creative and diagnostics | `creative_matrix.py`, `creative_qa.py`, `policy_lint.py`, `fatigue_radar.py`, `weekly_report.py`, `test_plan.py`, `test_eval.py` |
+| Privacy and catalog | `audience_hash.py`, `catalog_qa.py` |
+| Destination and tracking | `utm.py`, `landing_check.py` |
 
-## Layout
+From the repository root:
 
-```
-SKILL.md              router + create flow + non-negotiable rules
-references/           MCP catalog, interview tree, viability tree, creative, policy,
-                      tracking, structure & scaling, audit, ROI, regional notes, sources
-scripts/              budget · policy_lint · audit_score · roi · utm
-assets/               product-context, brief and video-script templates
-examples/             full sample sessions + sample inputs/outputs
+```text
+python scripts/doctor.py
+python scripts/doctor.py --list-tools
+python scripts/utm.py https://example.com/offer --parameters-only
+python -m unittest discover -s tests -v
 ```
 
-## Examples
+[Runnable examples](examples/) cover [plan and launch](examples/launch/README.md), [WhatsApp ROI](examples/roi/whatsapp/README.md), [CSV export presets](examples/roi/bridge/README.md), [creative diagnostics and experiments](examples/diagnostics/README.md), [LGPD zero-PII hashing](examples/privacy/README.md), [DPA catalog QA](examples/catalog/README.md), policy lint and audit. [Market studies and limitations](references/benchmarks.md) provide background for viability, measurement and creative work. Runtime credentials stay in the connector. Campaign data used by offline tools should be scoped to the approved account and stripped of personal data.
 
-See [`examples/`](examples/): a full grill session (with budget push-back and a viability table), a repo-mode session with video generation, plus ROI, audit and policy-lint inputs with expected outputs.
+## End-to-end scenarios
 
-## Disclaimer
+Two concrete flows from interview and preflight to post-launch ROI reconciliation:
 
-Not affiliated with Meta. Benchmarks are ranges tagged as official [OF] or practitioner [PR]; they are not guarantees. You are responsible for your ad spend, policy compliance and privacy obligations. The policy linter is a heuristic, not an approval.
+| Stage | E-commerce (website checkout) | WhatsApp (conversation → qualified lead → sale) |
+|---|---|---|
+| Interview & economics | Set contribution margin, payment mix (Pix/card), tax basis (`unit_economics.py`), target CPA, and conversion lag. | Confirm reply owner, response SLA (<24h), qualification criteria, follow-up template costs, and where closed sales are recorded. |
+| Tracking & evidence | Build dynamic tracking (`utm.py --parameters-only`), test redirects (`landing_check.py`), and verify Pixel + CAPI `Purchase` deduplication, value/currency, and `payment_confirmed_trigger`. | Verify Page-linked WhatsApp number, click-to-chat routing, follow-up handling, CRM join key, and (for Cloud API) `ctwa_clid` webhook capture plus 24h–72h recovery templates. |
+| Plan & preflight | Compile brief (`plan_builder.py`) and validate CBO lifetime budget (`hard_total: true`), granular `degrees_of_freedom_spec`, and `feed`/`reels` media fit with `preflight.py --live` ([ecommerce-plan.json](examples/launch/ecommerce-plan.json)). | Compile brief (`plan_builder.py`) and validate ABO daily budget (with +75% daily exposure check), granular `degrees_of_freedom_spec`, and `stories` `9:16` fit with `preflight.py --live` ([whatsapp-plan.json](examples/launch/whatsapp-plan.json)). |
+| Drafts & activation | Create paused objects with `run_journal.py`, adapt raw readbacks (`snapshot_adapter.py`) and verify previews/settings (`draft_diff.py`, [examples/launch/](examples/launch/README.md)), then confirm `effective_status == "ACTIVE"` after explicit approval. | Same paused draft flow, deterministic readback adaptation, separate activation approval, and pre-edit rollback snapshots in `run_journal.py` ([plan and launch](references/plan-and-launch.md)). |
+| Post-launch ROI & pacing | Normalize Meta + checkout CSVs (`meta_export_bridge.py` / `normalize_csv.py`), track pacing (`budget_pacing.py`), and compare Meta vs checkout CPA/ROAS (`roi.py`, [examples/roi/](examples/roi/), [CSV bridge](examples/roi/bridge/README.md)). | Normalize Meta + CRM stage CSVs (`meta_export_bridge.py` / `normalize_csv.py`) and run separate `roi.py` reports for cost per conversation, cost per qualified lead, and cost per sale ([examples/roi/whatsapp/](examples/roi/whatsapp/README.md)). |
+
+## Scope
+
+Independent project. Read current platform requirements, supported tools and account permissions when working with Meta. Local validators flag observable problems. The ad platform performs its own review. The offline tests use fictional data and simulated account snapshots.
 
 ## Credits
 

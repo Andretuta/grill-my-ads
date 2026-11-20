@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "account": {
+    "id": null,
+    "currency": null,
+    "timezone": null
+  },
+  "budget": {
+    "allocation": null,
+    "type": null,
+    "approved_total_minor": null,
+    "hard_total": null
+  },
+  "campaign": {
+    "key": "campaign",
+    "name": null,
+    "draft_status": null,
+    "settings": {
+      "objective": null,
+      "special_ad_categories": null,
+      "budget": null
+    }
+  },
+  "ad_sets": [
+    {
+      "key": "set",
+      "name": null,
+      "draft_status": null,
+      "settings": {
+        "budget": null,
+        "start_at": null,
+        "end_at": null,
+        "optimization_goal": null,
+        "targeting": null,
+        "placements": {
+          "mode": null,
+          "groups": null
+        },
+        "destination": {
+          "type": null
+        }
+      }
+    }
+  ],
+  "creatives": [
+    {
+      "key": "creative",
+      "name": null,
+      "creative_enhancements_policy": null,
+      "settings": {
+        "page_id": null,
+        "copy": null,
+        "media": null
+      }
+    }
+  ],
+  "ads": [
+    {
+      "key": "ad",
+      "name": null,
+      "draft_status": null,
+      "ad_set_key": "set",
+      "creative_key": "creative",
+      "settings": {}
+    }
+  ],
+  "measurement": {}
+}

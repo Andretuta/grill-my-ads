@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "connector": "unavailable",
+  "account": null,
+  "permissions": {
+    "read": "unverified",
+    "manage": "unverified"
+  },
+  "tools": [],
+  "observed_at": "2026-11-19T12:00:00+00:00",
+  "native_rules": {
+    "state": "unverified"
+  }
+}

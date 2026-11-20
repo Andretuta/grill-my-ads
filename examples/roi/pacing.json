@@ -1,0 +1,14 @@
+{
+  "currency": "BRL",
+  "as_of": "2026-11-26",
+  "spend_to_date": "4900.00",
+  "days_elapsed": 26,
+  "total_days": 30,
+  "target_total": "6000.00",
+  "daily_budget": "250.00",
+  "budget_sharing": false,
+  "prepaid_balance": "450.00",
+  "daily_tax_rate": "0.1215",
+  "tax_base": "total",
+  "safety_buffer_days": 2
+}

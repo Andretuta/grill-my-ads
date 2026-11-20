@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "account": {
+    "id": "1000000001",
+    "currency": "BRL",
+    "timezone": "UTC"
+  },
+  "budget": {
+    "allocation": "ABO",
+    "type": "daily",
+    "approved_total_minor": 28000,
+    "hard_total": false
+  },
+  "campaign": {
+    "key": "campaign",
+    "name": "Demo WhatsApp c02",
+    "draft_status": "PAUSED",
+    "settings": {
+      "objective": "OUTCOME_ENGAGEMENT",
+      "special_ad_categories": [],
+      "budget": null
+    }
+  },
+  "ad_sets": [
+    {
+      "key": "set",
+      "name": "Demo lead chat c02",
+      "draft_status": "PAUSED",
+      "settings": {
+        "start_at": "2027-01-01T00:00:00+00:00",
+        "end_at": "2027-01-08T00:00:00+00:00",
+        "budget": {
+          "type": "daily",
+          "amount_minor": 4000
+        },
+        "optimization_goal": "CONVERSATIONS",
+        "targeting": {
+          "countries": [
+            "BR"
+          ],
+          "age_min": 21
+        },
+        "placements": {
+          "mode": "manual",
+          "groups": [
+            "stories"
+          ]
+        },
+        "destination": {
+          "type": "whatsapp",
+          "page_id": "1000000003",
+          "whatsapp_asset_id": "1000000004"
+        }
+      }
+    }
+  ],
+  "creatives": [
+    {
+      "key": "creative",
+      "name": "Demo atendimento creative c02",
+      "creative_enhancements_policy": "opt_out_all",
+      "settings": {
+        "page_id": "1000000003",
+        "copy": {
+          "primary": "Fale com nossa equipe.",
+          "cta": "WHATSAPP_MESSAGE"
+        },
+        "degrees_of_freedom_spec": {
+          "creative_features_spec": {
+            "text_optimizations": {
+              "enroll_status": "OPT_OUT"
+            },
+            "image_touchups": {
+              "enroll_status": "OPT_OUT"
+            },
+            "image_templates": {
+              "enroll_status": "OPT_OUT"
+            },
+            "enhance_cta": {
+              "enroll_status": "OPT_OUT"
+            },
+            "video_auto_crop": {
+              "enroll_status": "OPT_OUT"
+            },
+            "advantage_plus_creative": {
+              "enroll_status": "OPT_OUT"
+            }
+          }
+        },
+        "media": [
+          {
+            "type": "image",
+            "format": "9:16",
+            "asset_id": "demo-story"
+          }
+        ]
+      }
+    }
+  ],
+  "ads": [
+    {
+      "key": "ad",
+      "name": "Demo atendimento c02",
+      "draft_status": "DRAFT",
+      "ad_set_key": "set",
+      "creative_key": "creative",
+      "settings": {}
+    }
+  ],
+  "measurement": {
+    "set": {
+      "linked_destination": {
+        "state": "verified",
+        "evidence_ref": "fixture/linked_destination"
+      },
+      "conversation_test": {
+        "state": "verified",
+        "evidence_ref": "fixture/conversation_test"
+      },
+      "follow_up": {
+        "state": "verified",
+        "evidence_ref": "fixture/follow_up"
+      },
+      "qualified_lead_and_sales": {
+        "state": "verified",
+        "evidence_ref": "fixture/qualified_lead_and_sales"
+      }
+    }
+  }
+}

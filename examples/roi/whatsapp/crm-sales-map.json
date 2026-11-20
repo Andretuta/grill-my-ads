@@ -1,0 +1,21 @@
+{
+  "delimiter": ";",
+  "decimal": ",",
+  "columns": {
+    "account_id": "ID da conta",
+    "ad_id": "ID do anúncio",
+    "results": "Vendas fechadas",
+    "revenue": "Receita bruta"
+  },
+  "constants": {
+    "source": "CRM Casa Pinho — vendas fechadas (fictício)",
+    "currency": "BRL",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-07",
+    "timezone": "America/Sao_Paulo",
+    "event": "whatsapp_sale",
+    "attribution_window": "7d_click",
+    "extracted_at": "2026-11-16T14:00:00-03:00",
+    "granularity": "summary"
+  }
+}

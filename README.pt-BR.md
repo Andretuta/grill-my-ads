@@ -16,91 +16,68 @@
 
 ---
 
-## Por quê
-
-A maior parte da verba de anúncio é perdida antes da primeira impressão: objetivo errado, nenhuma conta de margem, a página inicial como destino, cinco cópias do mesmo criativo. O `grill-my-ads` te entrevista como um gestor de tráfego sênior *antes* de gastar um centavo, faz a pesquisa sozinho e só depois monta a campanha.
-
 ## O que faz
 
-| Comando | O que acontece |
+| Comando | Resultado |
 |---|---|
-| `/grill-my-ads` | Te entrevista em rodadas, com perguntas numeradas e uma resposta recomendada em cada uma. Pesquisa o objetivo e o destino mais viáveis e escreve de 3 a 5 conceitos realmente diferentes. Usa as suas fotos/vídeos ou escreve um roteiro de vídeo UGC. Monta campanha, conjunto, criativos e anúncios **em rascunho**, mostra as prévias e **só publica com um "ok" explícito** |
-| `/grill-my-ads --repo` | O mesmo fluxo, mas antes lê o projeto atual (landing page, preços, rotas, fluxo real do usuário) para adiantar a entrevista e gerar o vídeo do produto a partir do código (via [brag](https://github.com/latent-spaces/brag)). **Só quando você pede**: o padrão nunca mexe nos seus arquivos |
-| `/grill-my-ads audit` | Auditoria da conta, só leitura: cerca de 40 checagens (pixel/CAPI, diversidade e fadiga de criativo, estrutura, público, compliance). Devolve nota de 0 a 100, conceito de A a F e as correções rápidas |
-| `/grill-my-ads roi` | Cruza o gasto no Meta com os **seus** dados (pedidos, leads qualificados, membros que ficaram). Calcula CPA real, ROAS comparado ao ROAS de equilíbrio e lucro, e diz por anúncio se é para ESCALAR, MANTER ou CORTAR |
+| `/grill-my-ads plan` | Entrevista, conta de margem, comparação de destinos, conceitos de anúncio e plano validado. Funciona sem o MCP. |
+| `/grill-my-ads` ou `create` | Revisa o plano, cria objetos pausados, confere os rascunhos e apresenta prévias para uma aprovação separada de ativação. |
+| `/grill-my-ads --repo` | Pesquisa o projeto com sua autorização e pode gerar um vídeo de demonstração a partir do código. |
+| `/grill-my-ads doctor` | Verifica ambiente, recursos do conector e visibilidade de regras nativas. |
+| `/grill-my-ads audit` | Mostra evidências, cobertura, nota quando a base permite e correções priorizadas. |
+| `/grill-my-ads roi` | Cruza gasto do Meta com checkout ou CRM e mostra a cobertura da junção junto às métricas. |
+| `/grill-my-ads report` ou `test` | Compara períodos equivalentes, analisa criativos e etapas do CRM ou prepara um teste com critérios de evidência. |
 
-### Destaques
-- **Fatos ela busca, decisões são suas.** Conta, página, IG, pixel e histórico vêm do MCP. Orçamento, oferta e aprovação ela pergunta.
-- **Funciona para qualquer produto.** Só a entrevista já basta: café, curso, serviço local, SaaS.
-- **Do repositório ao anúncio, só se você pedir.** Com `--repo`, lê a landing page, os preços, as rotas e o fluxo real do usuário, e nunca `.env`, chaves ou segredos. Sem a flag, não lê nenhum arquivo seu.
-- **Criativos em vídeo.** Usa a sua mídia, escreve um roteiro de UGC ou, com `--repo`, renderiza um vídeo do produto em 9:16 e 4:5 a partir do código.
-- **Segurança em primeiro lugar:**
-  - tudo nasce em rascunho/PAUSADO;
-  - pausa, nunca apaga;
-  - nunca deduz o orçamento nem inventa IDs de interesse;
-  - aumenta o orçamento no máximo 20% por vez;
-  - passa todo texto por um linter de política;
-  - sempre pergunta sobre a divulgação de uso de IA.
-- **Atualizada (2026):**
-  - unificação do Advantage+;
-  - diversidade de criativos (Andromeda);
-  - fim das janelas de atribuição por visualização de 7 e 28 dias (jan/2026);
-  - repasse de 12,15% de impostos no Brasil;
-  - LGPD/GDPR.
+A entrevista começa pelo resultado que importa ao negócio e como medi-lo. Site, formulário e WhatsApp têm checagens próprias. Benchmarks contextualizam a análise. O plano, os rascunhos verificados e o registro da sessão documentam a verba e os objetos aprovados.
 
-## Requisitos
+## Instalar e usar
 
-- [Claude Code](https://claude.com/claude-code) ou Claude.ai (Personalizar → Skills)
-- **MCP oficial do Meta Ads** conectado: `https://mcp.facebook.com/ads`
-- Python 3.9+ (para os scripts, só biblioteca padrão)
-- Opcional, para vídeo: Node 18+, ffmpeg e a skill [brag](https://github.com/latent-spaces/brag)
+Para Claude Code, clone na pasta de skills.
 
-## Instalação
-
-**Claude Code**
 ```bash
 git clone https://github.com/Andretuta/grill-my-ads ~/.claude/skills/grill-my-ads
 ```
 
-**Claude.ai:** baixe o repositório como ZIP e envie em *Personalizar → Skills*.
+Para Claude.ai, envie um ZIP da skill em Personalizar → Skills. Para Codex, coloque a pasta que contém `SKILL.md` em um diretório de skills compatível, como `~/.agents/skills/grill-my-ads`, e chame `$grill-my-ads`. Confirme se o cliente encontrou a skill.
 
-Depois é só digitar `/grill-my-ads` (ou "me entrevista pra criar um anúncio"). Dentro de um projeto de código, use `/grill-my-ads --repo` para montar o anúncio a partir do código.
+Os scripts usam Python 3.9+ com biblioteca padrão. Conecte o [MCP oficial do Meta Ads](https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started) para consultar ou alterar uma conta. A análise de mídia usa `ffprobe` quando disponível. O vídeo do repositório usa [brag](https://github.com/latent-spaces/brag), Node e FFmpeg. Consulte [planejamento e lançamento](references/plan-and-launch.md) para os formatos de entrada, tratamento de credenciais e etapas de ativação.
 
-## Scripts auxiliares
+## Scripts e exemplos
 
-Python só com biblioteca padrão, cada um com `--selftest`.
-
-| Script | Exemplo |
+| Área | Ferramentas incluídas (24 scripts CLI) |
 |---|---|
-| `scripts/budget.py` | `python scripts/budget.py min --cpa 40`: orçamento diário mínimo para sair do aprendizado (também em centavos) |
-| `scripts/policy_lint.py` | `python scripts/policy_lint.py --file copy.txt`: aponta atributos pessoais, promessas garantidas, antes/depois etc. (PT + EN) |
-| `scripts/audit_score.py` | `python scripts/audit_score.py checks.json`: nota ponderada, conceito e correções rápidas |
-| `scripts/roi.py` | `python scripts/roi.py report --meta meta.csv --biz biz.csv --margin 0.45 --tax 0.1215` |
-| `scripts/utm.py` | `python scripts/utm.py exemplo.com/oferta`: template de UTM padrão do Meta |
+| Planejamento e lançamento | `doctor.py`, `plan_builder.py`, `preflight.py`, `snapshot_adapter.py`, `draft_diff.py`, `run_journal.py` |
+| Medição do negócio e pacing | `meta_export_bridge.py`, `normalize_csv.py`, `roi.py`, `audit_score.py`, `budget.py`, `budget_pacing.py`, `unit_economics.py` |
+| Criativos e diagnósticos | `creative_matrix.py`, `creative_qa.py`, `policy_lint.py`, `fatigue_radar.py`, `weekly_report.py`, `test_plan.py`, `test_eval.py` |
+| Privacidade e catálogo | `audience_hash.py`, `catalog_qa.py` |
+| Destino e rastreamento | `utm.py`, `landing_check.py` |
 
-## Estrutura
+Na pasta do repositório:
 
-```
-SKILL.md              roteador + fluxo de criação + regras inegociáveis
-references/           catálogo do MCP, árvore de entrevista, árvore de viabilidade, criativo,
-                      políticas, tracking, estrutura e escala, auditoria, ROI, notas regionais, fontes
-scripts/              budget · policy_lint · audit_score · roi · utm
-assets/               templates de contexto do produto, brief e roteiro de vídeo
-examples/             sessões completas de exemplo + entradas/saídas de exemplo
+```text
+python scripts/doctor.py
+python scripts/doctor.py --list-tools
+python scripts/utm.py https://example.com/oferta --parameters-only
+python -m unittest discover -s tests -v
 ```
 
-> Os arquivos da skill estão em inglês, mas ela responde no idioma de quem usa. Em português, a conversa toda acontece em português.
+Os [exemplos executáveis](examples/) cobrem [planejamento e lançamento](examples/launch/README.md), [ROI de WhatsApp](examples/roi/whatsapp/README.md), [presets de CSV](examples/roi/bridge/README.md), [diagnósticos criativos e experimentos](examples/diagnostics/README.md), [hashing LGPD sem PII](examples/privacy/README.md), [QA de catálogo DPA](examples/catalog/README.md), linter e auditoria. As [referências de mídia paga](references/benchmarks.md) descrevem os estudos por amostra e recorte. As credenciais ficam no conector. Use nos scripts locais apenas os dados necessários da conta aprovada, sem informações pessoais.
 
-## Exemplos
+## Cenários de ponta a ponta
 
-Veja [`examples/`](examples/):
-- uma sessão completa de entrevista, em que a skill contesta um orçamento baixo e monta a tabela de viabilidade;
-- uma sessão com `--repo`, lendo o projeto e gerando o vídeo;
-- entradas e saídas esperadas para ROI, auditoria e linter de política.
+Dois fluxos concretos, da entrevista e pré-checagem até a conciliação de ROI após o lançamento:
 
-## Aviso
+| Etapa | E-commerce (checkout no site) | WhatsApp (conversa → lead qualificado → venda) |
+|---|---|---|
+| Entrevista e margem | Define margem de contribuição, mix de pagamento (Pix/cartão), base tributária (`unit_economics.py`), CPA-alvo e janela de maturação (lag). | Confirma responsável pelo atendimento, SLA de resposta (<24h), critério de qualificação, custo de templates de follow-up e onde as vendas são registradas. |
+| Rastreamento e evidências | Gera parâmetros dinâmicos (`utm.py --parameters-only`), checa redirecionamentos (`landing_check.py`) e valida `Purchase` (Pixel + CAPI, deduplicação, valor/moeda e `payment_confirmed_trigger`). | Verifica número do WhatsApp vinculado à Página, teste de conversa, acompanhamento, chave de junção no CRM e (na Cloud API) captura de `ctwa_clid` no 1º webhook + templates para 24h–72h. |
+| Plano e pré-checagem | Compila o brief (`plan_builder.py`) e valida orçamento total em CBO (`hard_total: true`), `degrees_of_freedom_spec` granular e mídia `feed`/`reels` com `preflight.py --live` ([ecommerce-plan.json](examples/launch/ecommerce-plan.json)). | Compila o brief (`plan_builder.py`) e valida orçamento diário em ABO (com checagem de pico +75%), `degrees_of_freedom_spec` granular e mídia `9:16` em `stories` com `preflight.py --live` ([whatsapp-plan.json](examples/launch/whatsapp-plan.json)). |
+| Rascunhos e ativação | Cria objetos pausados com `run_journal.py`, adapta a leitura bruta (`snapshot_adapter.py`) e confere prévias/configurações (`draft_diff.py`, [examples/launch/](examples/launch/README.md)), confirmando `effective_status == "ACTIVE"` só após aprovação explícita. | Mesmo fluxo de rascunhos pausados, adaptação determinística, aprovação separada de ativação e snapshots pré-edição para rollback no `run_journal.py` ([planejamento e lançamento](references/plan-and-launch.md)). |
+| ROI pós-lançamento e pacing | Normaliza CSVs do Meta e do checkout (`meta_export_bridge.py` / `normalize_csv.py`), acompanha pacing (`budget_pacing.py`) e compara CPA/ROAS (`roi.py`, [examples/roi/](examples/roi/), [ponte CSV](examples/roi/bridge/README.md)). | Normaliza CSVs do Meta e do CRM (`meta_export_bridge.py` / `normalize_csv.py`) e gera relatórios separados no `roi.py` para custo por conversa, por lead qualificado e por venda ([examples/roi/whatsapp/](examples/roi/whatsapp/README.md)). |
 
-Este projeto não tem vínculo com a Meta. Os benchmarks são faixas, marcadas como oficiais [OF] ou de prática de mercado [PR], e não são garantia de resultado. A responsabilidade pelo gasto, pelo cumprimento das políticas e pela privacidade é sua. O linter de política é uma heurística, não uma aprovação.
+## Escopo
+
+Projeto independente. Confira requisitos, ferramentas disponíveis e permissões da conta quando usar com Meta. Os validadores locais apontam problemas observáveis. A plataforma conduz a revisão dos anúncios. Os testes offline usam dados fictícios e snapshots simulados de contas.
 
 ## Créditos
 

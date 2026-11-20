@@ -1,0 +1,28 @@
+{
+  "currency": "BRL",
+  "acquisition_cost": "75.00",
+  "billing_preset": "br-2026",
+  "whatsapp_followup_cost_per_acquired": "1.50",
+  "first_payment": {
+    "gross_revenue": "250.00",
+    "variable_costs": "95.00"
+  },
+  "payment_mix": [
+    {
+      "method": "pix",
+      "share": "0.45",
+      "discount_rate": "0.05",
+      "fee_rate": "0.01",
+      "expiration_or_unpaid_rate": "0.10",
+      "refund_rate": "0.02"
+    },
+    {
+      "method": "credit_card",
+      "share": "0.55",
+      "fee_rate": "0.0399",
+      "installment_anticipation_rate": "0.045",
+      "expiration_or_unpaid_rate": "0.02",
+      "refund_rate": "0.04"
+    }
+  ]
+}

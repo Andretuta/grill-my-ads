@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "type": "single_variable",
+  "decision": "Escolher o gancho para o próximo ciclo de criativos de venda do kit.",
+  "hypothesis": "Abrir com a prateleira organizada reduz o CPA de compra confirmada.",
+  "control": "A · abrir com o produto na bancada",
+  "variants": [
+    {
+      "name": "B · abrir com a prateleira organizada",
+      "changes": {
+        "gancho": "Mostrar a prateleira organizada nos dois primeiros segundos."
+      }
+    }
+  ],
+  "fixed_settings": [
+    "Mesmo corpo do vídeo, duração, CTA, oferta e página",
+    "Mesmo público elegível e posicionamentos",
+    "Divisão de público aleatória e sem sobreposição"
+  ],
+  "primary_metric": {
+    "name": "CPA de compra confirmada",
+    "event": "purchase_confirmed",
+    "source": "Checkout com identificador do grupo, deduplicado por pedido",
+    "measurement_window": "Compra até 7 dias após o clique"
+  },
+  "window": {
+    "start": "2026-11-02",
+    "end": "2026-11-15",
+    "timezone": "America/Sao_Paulo",
+    "conversion_lag_days": 7
+  },
+  "assignment": {
+    "method": "randomized",
+    "eligibility": "pending",
+    "evidence": "Exemplo local. Falta conferir acesso e elegibilidade do desenho na conta."
+  },
+  "budget": {
+    "currency": "BRL",
+    "planned_total": "2100.00",
+    "maximum_total": "2300.00"
+  },
+  "forecast": {
+    "basis": "Compras diárias observadas em uma campanha fictícia equivalente, ajustadas para a divisão planejada de verba.",
+    "minimum_events_per_arm": 20,
+    "events_per_day_by_arm": {
+      "A · abrir com o produto na bancada": {"low": 1.2, "high": 2.4},
+      "B · abrir com a prateleira organizada": {"low": 1.2, "high": 2.4}
+    }
+  },
+  "stopping_rule": "Encerrar a exposição no último dia ou ao atingir o teto. Interromper se a medição falhar. Ler depois da maturação.",
+  "inconclusive_action": "Manter o controle. Ajustar a janela ou o volume em um novo plano com orçamento aprovado."
+}

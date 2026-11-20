@@ -1,5 +1,5 @@
-key,results,revenue,retained
-GraoCerto | VID9x16 | FirstSip | Unaware | v1,31,"9.796,00",26
-GraoCerto | IMG4x5 | PriceVsCafeteria | SolutionAware | v1,9,"2.844,00",6
-GraoCerto | CAR | 3Origins | ProductAware | v1,2,"516,00",1
-(organic),5,"1.290,00",4
+account_id,ad_id,results,revenue,retained,attribution_status,source,currency,period_start,period_end,timezone,event,attribution_window,extracted_at,granularity,row_start,row_end,breakdown_dimension,breakdown_value
+001234,001,31,9796.00,26,attributed,Loja GraoCerto (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T16:00:00-03:00,summary,,,,
+001234,002,9,2844.00,6,attributed,Loja GraoCerto (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T16:00:00-03:00,summary,,,,
+001234,003,2,516.00,1,attributed,Loja GraoCerto (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T16:00:00-03:00,summary,,,,
+,,5,1290.00,4,non_meta,Loja GraoCerto (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T16:00:00-03:00,summary,,,,

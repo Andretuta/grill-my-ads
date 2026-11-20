@@ -1,0 +1,7 @@
+﻿Transação;Status da Transação;Origem de Checkout (SRC);Valor de Compra
+HP001;Aprovado;meta|camp_nov|ad_00101;R$ 497,00
+HP002;Aprovado;meta|camp_nov|ad_00101;R$ 497,00
+HP003;Pix Expirado;meta|camp_nov|ad_00101;R$ 497,00
+HP004;Aprovado;meta|camp_nov|ad_00102;R$ 497,00
+HP005;Reembolsado;meta|camp_nov|ad_00102;R$ 497,00
+HP006;Completo;;R$ 497,00

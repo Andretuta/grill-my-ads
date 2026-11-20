@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "plan_digest": "6b56cd193ffdd1b61e4f65888ac27a94b76c3e2be60334fe938a16acd964b4d0",
+  "account": {
+    "id": "1000000001",
+    "currency": "BRL",
+    "timezone": "UTC"
+  },
+  "objects": {
+    "campaign": {
+      "state": "recorded",
+      "id": "110",
+      "source": "create_response",
+      "recorded_at": "2026-11-19T12:00:05+00:00"
+    },
+    "set": {
+      "state": "recorded",
+      "id": "120",
+      "source": "reconciled_readback",
+      "recorded_at": "2026-11-19T12:00:10+00:00"
+    },
+    "creative": {
+      "state": "recorded",
+      "id": "130",
+      "source": "create_response",
+      "recorded_at": "2026-11-19T12:00:13+00:00"
+    },
+    "ad": {
+      "state": "recorded",
+      "id": "140",
+      "source": "create_response",
+      "recorded_at": "2026-11-19T12:00:16+00:00"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-11-19T12:00:01+00:00",
+      "action": "journal_initialized"
+    },
+    {
+      "at": "2026-11-19T12:00:02+00:00",
+      "action": "plan_approved",
+      "evidence_ref": "fixture/plan-approval",
+      "plan_digest": "6b56cd193ffdd1b61e4f65888ac27a94b76c3e2be60334fe938a16acd964b4d0"
+    },
+    {
+      "at": "2026-11-19T12:00:04+00:00",
+      "action": "create_started",
+      "key": "campaign",
+      "baseline_observed_at": "2026-11-19T12:00:03+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:05+00:00",
+      "action": "object_id_recorded",
+      "key": "campaign",
+      "id": "110",
+      "source": "create_response",
+      "evidence_ref": "fixture/campaign-receipt"
+    },
+    {
+      "at": "2026-11-19T12:00:07+00:00",
+      "action": "create_started",
+      "key": "set",
+      "baseline_observed_at": "2026-11-19T12:00:06+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:08+00:00",
+      "action": "create_uncertain",
+      "key": "set",
+      "evidence_ref": "fixture/timeout",
+      "candidate_id": "120"
+    },
+    {
+      "at": "2026-11-19T12:00:10+00:00",
+      "action": "object_id_recorded",
+      "key": "set",
+      "id": "120",
+      "source": "reconciled_readback",
+      "evidence_ref": "2026-11-19T12:00:09+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:12+00:00",
+      "action": "create_started",
+      "key": "creative",
+      "baseline_observed_at": "2026-11-19T12:00:11+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:13+00:00",
+      "action": "object_id_recorded",
+      "key": "creative",
+      "id": "130",
+      "source": "create_response",
+      "evidence_ref": "fixture/creative-receipt"
+    },
+    {
+      "at": "2026-11-19T12:00:15+00:00",
+      "action": "create_started",
+      "key": "ad",
+      "baseline_observed_at": "2026-11-19T12:00:14+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:16+00:00",
+      "action": "object_id_recorded",
+      "key": "ad",
+      "id": "140",
+      "source": "create_response",
+      "evidence_ref": "fixture/ad-receipt"
+    }
+  ],
+  "plan_approval": {
+    "plan_digest": "6b56cd193ffdd1b61e4f65888ac27a94b76c3e2be60334fe938a16acd964b4d0",
+    "evidence_ref": "fixture/plan-approval",
+    "confirmed_at": "2026-11-19T12:00:02+00:00"
+  }
+}

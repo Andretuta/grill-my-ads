@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "account": {
+    "id": "1000000001",
+    "currency": "BRL",
+    "timezone": "UTC"
+  },
+  "budget": {
+    "allocation": "CBO",
+    "type": "total",
+    "approved_total_minor": 35000,
+    "hard_total": true
+  },
+  "campaign": {
+    "key": "campaign",
+    "name": "Demo ecommerce c01",
+    "draft_status": "PAUSED",
+    "settings": {
+      "objective": "OUTCOME_SALES",
+      "special_ad_categories": [],
+      "budget": {
+        "type": "total",
+        "amount_minor": 35000
+      }
+    }
+  },
+  "ad_sets": [
+    {
+      "key": "set",
+      "name": "Demo site c01",
+      "draft_status": "PAUSED",
+      "settings": {
+        "start_at": "2027-01-01T00:00:00+00:00",
+        "end_at": "2027-01-08T00:00:00+00:00",
+        "budget": null,
+        "optimization_goal": "OFFSITE_CONVERSIONS",
+        "targeting": {
+          "countries": [
+            "BR"
+          ],
+          "age_min": 21
+        },
+        "placements": {
+          "mode": "manual",
+          "groups": [
+            "feed",
+            "reels"
+          ]
+        },
+        "destination": {
+          "type": "website",
+          "url": "https://example.com/products/caneca",
+          "dataset_id": "1000000002",
+          "event": "Purchase"
+        }
+      }
+    }
+  ],
+  "creatives": [
+    {
+      "key": "creative",
+      "name": "Demo caneca creative c01",
+      "creative_enhancements_policy": "opt_out_all",
+      "settings": {
+        "page_id": "1000000003",
+        "copy": {
+          "primary": "Conheca a caneca de ceramica.",
+          "headline": "Caneca de ceramica",
+          "cta": "SHOP_NOW"
+        },
+        "degrees_of_freedom_spec": {
+          "creative_features_spec": {
+            "text_optimizations": {
+              "enroll_status": "OPT_OUT"
+            },
+            "image_touchups": {
+              "enroll_status": "OPT_OUT"
+            },
+            "image_templates": {
+              "enroll_status": "OPT_OUT"
+            },
+            "enhance_cta": {
+              "enroll_status": "OPT_OUT"
+            },
+            "video_auto_crop": {
+              "enroll_status": "OPT_OUT"
+            },
+            "advantage_plus_creative": {
+              "enroll_status": "OPT_OUT"
+            }
+          }
+        },
+        "media": [
+          {
+            "type": "image",
+            "format": "4:5",
+            "asset_id": "demo-image"
+          },
+          {
+            "type": "video",
+            "format": "9:16",
+            "asset_id": "demo-video"
+          }
+        ]
+      }
+    }
+  ],
+  "ads": [
+    {
+      "key": "ad",
+      "name": "Demo caneca c01",
+      "draft_status": "DRAFT",
+      "ad_set_key": "set",
+      "creative_key": "creative",
+      "settings": {
+        "url_parameters": "utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}&meta_ad_id={{ad.id}}&placement={{placement}}"
+      }
+    }
+  ],
+  "measurement": {
+    "set": {
+      "event_source": "browser_and_server",
+      "utm_capture": {
+        "state": "verified",
+        "evidence_ref": "fixture/utm_capture"
+      },
+      "event_test": {
+        "state": "verified",
+        "evidence_ref": "fixture/event_test"
+      },
+      "deduplication": {
+        "state": "verified",
+        "evidence_ref": "fixture/deduplication"
+      },
+      "value_currency": {
+        "state": "verified",
+        "evidence_ref": "fixture/value_currency"
+      },
+      "payment_confirmed_trigger": {
+        "state": "verified",
+        "evidence_ref": "fixture/payment_confirmed_trigger"
+      }
+    }
+  }
+}

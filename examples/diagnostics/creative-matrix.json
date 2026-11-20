@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "campaign": {
+    "audience_type": "broad",
+    "currency": "BRL",
+    "daily_budget": "120.00",
+    "target_cpa": "60.00",
+    "evaluation_days": 7,
+    "min_cpa_multiples_per_concept": 2
+  },
+  "concepts": [
+    {
+      "name": "GraoCerto | VID9x16 | CozinhaPequena | ProblemAware | v1",
+      "awareness": "problem_aware",
+      "motivator": "convenience",
+      "angle": "organizar bancada pequena em 3 minutos",
+      "format": "ugc_9x16",
+      "hook_type": "problem_callout",
+      "persona": "morador_apartamento_compacto",
+      "offer_lever": "demo"
+    },
+    {
+      "name": "GraoCerto | IMG4x5 | ComparativoCafeteria | SolutionAware | v1",
+      "awareness": "solution_aware",
+      "motivator": "save_money",
+      "angle": "cafe especial em casa por menos que cafeteria",
+      "format": "static_4x5",
+      "hook_type": "comparison",
+      "persona": "consumidor_cafe_diario",
+      "offer_lever": "bundle"
+    },
+    {
+      "name": "GraoCerto | PART | ProvaBarista | ProductAware | v1",
+      "awareness": "product_aware",
+      "motivator": "status",
+      "angle": "review independente de barista parceiro",
+      "format": "partnership_ad",
+      "hook_type": "social_proof_first",
+      "persona": "entusiasta_cafe",
+      "offer_lever": "guarantee"
+    }
+  ]
+}

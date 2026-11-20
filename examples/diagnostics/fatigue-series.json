@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "account_id": "conta-ficticia-001",
+  "currency": "BRL",
+  "timezone": "America/Sao_Paulo",
+  "thresholds": {
+    "min_impressions_per_window": 2000,
+    "min_periods": 3,
+    "recent_periods": 1
+  },
+  "ads": [
+    {
+      "ad_id": "301",
+      "ad_name": "GraoCerto | VID9x16 | FirstSip | v1",
+      "format": "reels",
+      "objective": "OUTCOME_SALES",
+      "series": [
+        {"period_start": "2026-10-19", "period_end": "2026-10-25", "spend": 400, "impressions": 20000, "reach": 14000, "link_clicks": 320, "landing_page_views": 272, "video_3s_views": 6400, "thruplays": 1920, "results": 12, "revenue": 3600},
+        {"period_start": "2026-10-26", "period_end": "2026-11-01", "spend": 420, "impressions": 21000, "reach": 13500, "link_clicks": 315, "landing_page_views": 268, "video_3s_views": 6300, "thruplays": 1890, "results": 12, "revenue": 3600},
+        {"period_start": "2026-11-02", "period_end": "2026-11-08", "spend": 410, "impressions": 20500, "reach": 13200, "link_clicks": 308, "landing_page_views": 262, "video_3s_views": 6150, "thruplays": 1845, "results": 11, "revenue": 3300}
+      ]
+    },
+    {
+      "ad_id": "302",
+      "ad_name": "GraoCerto | VID9x16 | OfertaRelampago | v1",
+      "format": "reels",
+      "objective": "OUTCOME_SALES",
+      "delivery_fatigue_status": "Creative Fatigue",
+      "series": [
+        {"period_start": "2026-10-19", "period_end": "2026-10-25", "spend": 500, "impressions": 25000, "reach": 16000, "link_clicks": 450, "landing_page_views": 380, "video_3s_views": 8000, "thruplays": 2400, "results": 15, "revenue": 4500},
+        {"period_start": "2026-10-26", "period_end": "2026-11-01", "spend": 500, "impressions": 25000, "reach": 11000, "link_clicks": 380, "landing_page_views": 320, "video_3s_views": 6800, "thruplays": 1900, "results": 11, "revenue": 3300},
+        {"period_start": "2026-11-02", "period_end": "2026-11-08", "spend": 500, "impressions": 24000, "reach": 7200, "link_clicks": 240, "landing_page_views": 200, "video_3s_views": 4800, "thruplays": 1200, "results": 5, "revenue": 1500}
+      ]
+    },
+    {
+      "ad_id": "303",
+      "ad_name": "GraoCerto | IMG4x5 | Comparativo | v1",
+      "format": "feed",
+      "objective": "OUTCOME_SALES",
+      "series": [
+        {"period_start": "2026-10-19", "period_end": "2026-10-25", "spend": 400, "impressions": 20000, "reach": 15000, "link_clicks": 260, "landing_page_views": 220, "results": 10, "revenue": 3000},
+        {"period_start": "2026-10-26", "period_end": "2026-11-01", "spend": 400, "impressions": 20000, "reach": 14800, "link_clicks": 255, "landing_page_views": 215, "results": 10, "revenue": 3000},
+        {"period_start": "2026-11-02", "period_end": "2026-11-08", "spend": 540, "impressions": 20000, "reach": 14500, "link_clicks": 250, "landing_page_views": 212, "results": 10, "revenue": 3000}
+      ]
+    },
+    {
+      "ad_id": "304",
+      "ad_name": "GraoCerto | IMG4x5 | KitPresente | v1",
+      "format": "feed",
+      "objective": "OUTCOME_SALES",
+      "series": [
+        {"period_start": "2026-10-19", "period_end": "2026-10-25", "spend": 400, "impressions": 20000, "reach": 15000, "link_clicks": 300, "landing_page_views": 255, "results": 12, "revenue": 3600},
+        {"period_start": "2026-10-26", "period_end": "2026-11-01", "spend": 400, "impressions": 20000, "reach": 15000, "link_clicks": 295, "landing_page_views": 250, "results": 12, "revenue": 3600},
+        {"period_start": "2026-11-02", "period_end": "2026-11-08", "spend": 400, "impressions": 20000, "reach": 14900, "link_clicks": 298, "landing_page_views": 135, "results": 4, "revenue": 1200}
+      ]
+    },
+    {
+      "ad_id": "305",
+      "ad_name": "GraoCerto | VID9x16 | TesteNovo | v1",
+      "format": "reels",
+      "objective": "OUTCOME_SALES",
+      "series": [
+        {"period_start": "2026-11-02", "period_end": "2026-11-08", "spend": 60, "impressions": 1500, "reach": 1400, "link_clicks": 22, "results": 1, "revenue": 300}
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-ad_name,spend,meta_results
-GraoCerto | VID9x16 | FirstSip | Unaware | v1,"1.250,00",38
-GraoCerto | IMG4x5 | PriceVsCafeteria | SolutionAware | v1,"640,00",11
-GraoCerto | CAR | 3Origins | ProductAware | v1,"410,00",4
+account_id,ad_id,ad_name,spend,meta_results,spend_basis,source,currency,period_start,period_end,timezone,event,attribution_window,extracted_at,granularity,row_start,row_end,breakdown_dimension,breakdown_value
+001234,001,GraoCerto | VID9x16 | FirstSip | Unaware | v1,800.00,24,media_exclusive,Meta Ads (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T12:00:00-03:00,daily,2026-11-01,2026-11-01,,
+001234,001,GraoCerto | VID9x16 | FirstSip | Unaware | v1,450.00,14,media_exclusive,Meta Ads (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T12:00:00-03:00,daily,2026-11-02,2026-11-02,,
+001234,002,GraoCerto | IMG4x5 | PriceVsCafeteria | SolutionAware | v1,640.00,11,media_exclusive,Meta Ads (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T12:00:00-03:00,summary,,,,
+001234,003,GraoCerto | CAR | 3Origins | ProductAware | v1,410.00,4,media_exclusive,Meta Ads (fictional),BRL,2026-11-01,2026-11-07,America/Sao_Paulo,purchase,7d_click,2026-11-15T12:00:00-03:00,summary,,,,

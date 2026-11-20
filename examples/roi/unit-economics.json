@@ -1,0 +1,35 @@
+{
+  "currency": "BRL",
+  "acquisition_cost": "100.00",
+  "first_payment": {
+    "gross_revenue": "100.00",
+    "refunds": "10.00",
+    "fees": "10.00",
+    "variable_costs": "20.00"
+  },
+  "retention_type": "observed",
+  "cohort": {
+    "source": "CRM fictício, turma de junho",
+    "size": 200,
+    "period_start": "2026-06-01",
+    "period_end": "2026-06-30"
+  },
+  "retention": [
+    {
+      "month": 1,
+      "retained_share": "0.80",
+      "gross_revenue": "100.00",
+      "refunds": "5.00",
+      "fees": "5.00",
+      "variable_costs": "10.00"
+    },
+    {
+      "month": 2,
+      "retained_share": "0.65",
+      "gross_revenue": "100.00",
+      "refunds": "5.00",
+      "fees": "5.00",
+      "variable_costs": "10.00"
+    }
+  ]
+}

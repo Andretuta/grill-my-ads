@@ -1,0 +1,8 @@
+email,phone,fn,ln,ct,st,zp,country,external_id
+Ana.Silva@example.com,(11) 99999-8888,Ana,Silva,São Paulo,SP,01310-100,BR,CUST-1001
+  ana.silva@example.com ,+5511999998888,ANA,silva,Sao Paulo,sp,01310100,br,cust1001
+optout.lead@example.com,021 98888-7777,Carlos,Pereira,Rio de Janeiro,RJ,22041-001,BR,CUST-1002
+bruna.costa@example.com,(31) 97777-6666,Bruna,Costa,Belo Horizonte,MG,30130-010,BR,CUST-1003
+joao.almeida@example.com,(11) 3333-4444,João,D'Ávila,Florianópolis,SC,88010-001,BR,CUST-1004
+marina.souza@example.com,011 96666-5555,Marina,Souza,Curitiba,PR,,BR,CUST-1005
+pedro.lima@example.com,(11) 9123-4567,Pedro,Lima,Campinas,SP,13010-111,BR,CUST-1006

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "plan_digest": "6b56cd193ffdd1b61e4f65888ac27a94b76c3e2be60334fe938a16acd964b4d0",
+  "account": {
+    "id": "1000000001",
+    "currency": "BRL",
+    "timezone": "UTC"
+  },
+  "objects": {
+    "campaign": {
+      "state": "recorded",
+      "id": "110",
+      "source": "create_response",
+      "recorded_at": "2026-11-19T12:00:05+00:00"
+    },
+    "set": {
+      "state": "uncertain",
+      "started_at": "2026-11-19T12:00:07+00:00",
+      "candidate_id": "120"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-11-19T12:00:01+00:00",
+      "action": "journal_initialized"
+    },
+    {
+      "at": "2026-11-19T12:00:02+00:00",
+      "action": "plan_approved",
+      "evidence_ref": "fixture/plan-approval",
+      "plan_digest": "6b56cd193ffdd1b61e4f65888ac27a94b76c3e2be60334fe938a16acd964b4d0"
+    },
+    {
+      "at": "2026-11-19T12:00:04+00:00",
+      "action": "create_started",
+      "key": "campaign",
+      "baseline_observed_at": "2026-11-19T12:00:03+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:05+00:00",
+      "action": "object_id_recorded",
+      "key": "campaign",
+      "id": "110",
+      "source": "create_response",
+      "evidence_ref": "fixture/campaign-receipt"
+    },
+    {
+      "at": "2026-11-19T12:00:07+00:00",
+      "action": "create_started",
+      "key": "set",
+      "baseline_observed_at": "2026-11-19T12:00:06+00:00"
+    },
+    {
+      "at": "2026-11-19T12:00:08+00:00",
+      "action": "create_uncertain",
+      "key": "set",
+      "evidence_ref": "fixture/timeout",
+      "candidate_id": "120"
+    }
+  ],
+  "plan_approval": {
+    "plan_digest": "6b56cd193ffdd1b61e4f65888ac27a94b76c3e2be60334fe938a16acd964b4d0",
+    "evidence_ref": "fixture/plan-approval",
+    "confirmed_at": "2026-11-19T12:00:02+00:00"
+  }
+}

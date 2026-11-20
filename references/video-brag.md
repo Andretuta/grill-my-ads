@@ -28,14 +28,14 @@ Tone mapping: direct-response/clean → `app-store`; premium → `polished`; pla
 |---|---|
 | Hook | Product/benefit visible by 2s; first frame isn't a fade/blank |
 | Length | 9–20s for Reels/Stories; ≤ 30s feed |
-| Captions | Every spoken/claimed line is on-screen text (≥ 80% watch muted) |
-| Safe zones (9:16, 1080×1920) | Keep key text out of top ~14% and bottom ~20% (UI overlays) |
-| Feed version | Make 4:5 (1080×1350): re-render `--format square`-like or crop with ffmpeg: `ffmpeg -i brag.mp4 -vf "crop=1080:1350:0:285" brag-4x5.mp4` |
+| Captions | Use readable on-screen text for key voice and claims so the piece works muted |
+| Safe zones (9:16, 1080×1920) | Review current placement overlays in the preview and keep key content clear of them |
+| Feed version | Prefer a 4:5 render. For center-safe media, test `ffmpeg -i brag.mp4 -vf "scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,setsar=1" brag-4x5.mp4`. Review the crop and use `creative_qa.py` before uploading. |
 | Policy | Run `scripts/policy_lint.py` on all on-screen text |
 | AI disclosure | Video is synthetic/AI-assisted → surface `self_ai_disclosure` choice |
 
 ## 4. Upload & use
 1. `ads_creative_upload_media` (LOCAL_FILE if supported; else the user hosts the mp4 at a direct public URL).
-2. Poll `ads_get_ad_videos` until `ready`.
+2. Poll `ads_get_ad_videos` for a bounded period. Record processing, ready or failed status. Resume from the returned ID if the upload is still processing.
 3. `ads_create_creative` with `placement_videos`: 9:16 for `instagram_positions:["story","reels"]` + `facebook_positions:["story","facebook_reels"]`, 4:5 as fallback (no platforms). Thumbnail: brag's `brag.jpg`.
 4. Use brag's `share-copy.txt` only as a draft — rewrite into ad copy per [copy-and-creative.md](copy-and-creative.md).

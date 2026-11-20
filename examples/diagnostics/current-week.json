@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "account_id": "conta-ficticia-001",
+  "source": "Meta Insights, exportação fictícia",
+  "currency": "BRL",
+  "timezone": "America/Sao_Paulo",
+  "start": "2026-11-02",
+  "end": "2026-11-08",
+  "captured_at": "2026-11-19T12:00:00-03:00",
+  "lag_days": 7,
+  "complete": true,
+  "report_time_basis": "impression_date",
+  "filters": {"country": "BR", "campaign_ids": ["demo-site", "demo-whatsapp"]},
+  "breakdown": "placement",
+  "goals": {
+    "compras_site": {
+      "objective": "Sales",
+      "event": "Purchase",
+      "attribution_window": "7d_click",
+      "minimum_impressions": 10000,
+      "minimum_results": 20,
+      "target_cpa": "55.00",
+      "target_roas": "4.5"
+    },
+    "conversas_whatsapp": {
+      "objective": "Engagement",
+      "event": "messaging_conversation_started",
+      "attribution_window": "7d_click",
+      "minimum_impressions": 10000,
+      "minimum_results": 30,
+      "target_cpa": "8.00"
+    }
+  },
+  "delivery": [
+    {"goal": "compras_site", "platform": "instagram", "placement": "reels", "spend": 1800, "impressions": 75000, "link_clicks": 900, "results": 36, "attributed_revenue": 9000},
+    {"goal": "compras_site", "platform": "facebook", "placement": "feed", "spend": 600, "impressions": 25000, "link_clicks": 100, "results": 4, "attributed_revenue": 1000},
+    {"goal": "conversas_whatsapp", "platform": "instagram", "placement": "stories", "spend": 850, "impressions": 60000, "link_clicks": 750, "results": 125}
+  ],
+  "crm": {
+    "source": "CRM fictício",
+    "captured_at": "2026-11-20T09:00:00-03:00",
+    "complete": true,
+    "lag_days": 10,
+    "cohort_basis": "Dia de início da conversa no fuso do relatório",
+    "filters": {"channel": "whatsapp", "campaign_ids": ["demo-whatsapp"]},
+    "stage_definitions": {
+      "conversations": "Conversas únicas registradas",
+      "qualified_leads": "Contatos que confirmaram necessidade e orçamento",
+      "opportunities": "Contatos qualificados com orçamento enviado",
+      "sales": "Pedidos pagos"
+    },
+    "rows": [
+      {"goal": "conversas_whatsapp", "conversations": 110, "qualified_leads": 15, "opportunities": 7, "sales": 4, "revenue": 1800}
+    ]
+  },
+  "changes": [
+    {"date": "2026-11-02", "scope": "compras_site", "description": "A entrega voltou a incluir Reels em mais grupos de anúncio."},
+    {"date": "2026-11-04", "scope": "conversas_whatsapp", "description": "O atendimento passou a cobrir menos horas no sábado."}
+  ]
+}
