@@ -24,7 +24,7 @@
 | `/grill-my-ads` or `create` | Reviews the plan, creates paused objects, matches the drafts to the approval, and presents previews for a separate activation decision. |
 | `/grill-my-ads --repo` | Adds explicit project discovery, with an optional product demo video from the codebase. |
 | `/grill-my-ads doctor` | Checks the runtime, available connector features and visibility of native rules. |
-| `/grill-my-ads audit` | Shows account evidence, coverage, a score when supportable, and prioritized fixes. |
+| `/grill-my-ads audit` | Shows account evidence, coverage, a score when supportable, and prioritized fixes. On request, checks the account and its landing pages against [19 field heuristics](references/field-playbook.md). |
 | `/grill-my-ads roi` | Reconciles Meta spend with checkout or CRM data and reports the quality of the match alongside metrics. |
 | `/grill-my-ads report` or `test` | Compares equivalent periods, reviews creative and CRM stages, or plans a test with explicit evidence criteria. |
 
@@ -81,7 +81,7 @@ Independent project. Read current platform requirements, supported tools and acc
 
 ## Credits
 
-Built on ideas from [Digitizers/meta-ads-mcp](https://github.com/Digitizers/meta-ads-mcp) (MIT-0), [claude-ads](https://github.com/Hainrixz/claude-ads) (MIT), [latent-spaces/brag](https://github.com/latent-spaces/brag) (MIT), Matt Pocock's [grilling](https://github.com/mattpocock/skills) technique and others. See [LICENSES.md](LICENSES.md).
+Built on ideas from [Digitizers/meta-ads-mcp](https://github.com/Digitizers/meta-ads-mcp) (MIT-0), [claude-ads](https://github.com/Hainrixz/claude-ads) (MIT), [latent-spaces/brag](https://github.com/latent-spaces/brag) (MIT), Matt Pocock's [grilling](https://github.com/mattpocock/skills) technique, the ["Como vencer no Meta Ads"](https://x.com/Lonamkt_/status/2130069777452290297) checklist by @Lonamkt_ (restated with credit in the [field playbook](references/field-playbook.md)) and others. See [LICENSES.md](LICENSES.md).
 
 ## License
 

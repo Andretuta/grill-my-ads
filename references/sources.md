@@ -25,7 +25,7 @@
 5. **Meta Lattice:** [AI Ads Performance Efficiency with Meta Lattice](https://ai.meta.com/blog/ai-ads-performance-efficiency-meta-lattice/)
 6. **Advantage+ Campaign Experience (v25.0 consolidation & `advantage_state_info`):** [Advantage+ Campaigns](https://developers.facebook.com/docs/marketing-api/advantage-campaigns) · [Ad Campaign API Reference](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign)
 7. **Advantage+ Creative granular opt-out (`degrees_of_freedom_spec`):** [Ad Creative Degrees of Freedom Spec](https://developers.facebook.com/docs/marketing-api/reference/ad-creative-degrees-of-freedom-spec)
-8. **Learning phase, daily budgets (+75%/7×) & Performance 5:** [About the Learning Phase (ID 112167992830700)](https://www.facebook.com/business/help/112167992830700) · [About Daily Budgets (ID 1725302974308722)](https://en-gb.facebook.com/business/help/1725302974308722) · [Performance Marketing Hub](https://www.facebook.com/business/ads/performance-marketing)
+8. **Learning phase, daily budgets (+75%/7×) & Performance 5:** [About the Learning Phase (ID 112167992830700)](https://www.facebook.com/business/help/112167992830700) · [About Daily Budgets (ID 1725302974308722)](https://en-gb.facebook.com/business/help/1725302974308722) · [Performance Marketing Hub](https://www.facebook.com/business/ads/performance-marketing) · auction total value (bid, estimated action rates, ad quality): [About Ad Auctions (ID 430291176997542)](https://www.facebook.com/business/help/430291176997542) (verified December 2026)
 9. **Vertical safe zones (9:16 Reels/Stories):** [Text Overlays and the Safe Zone (ID 495200388915591)](https://www.facebook.com/business/help/495200388915591)
 
 ---
@@ -57,6 +57,7 @@
 ## Empirical Studies & Practitioner References `[ST]` / `[PR]`
 22. `[ST]` **Benchmarks, methodology & Brazil market context:** see [benchmarks.md](benchmarks.md) (WordStream/LocaliQ 2026, Triple Whale Nov 2026, Tinuiti Q3 2026, Motion Creative Benchmarks 2026, Haus Incrementality 2026, RD Station Panoramas 2026, IAB Brasil Digital Adspend 2026) and [PagBrasil](https://www.pagbrasil.com) (Brazil checkout/Pix context).
 23. `[PR]` **Frameworks & heuristics:** Special Ad Categories ([Jon Loomer](https://www.jonloomer.com/special-ad-categories-meta-ads/)) · Creative Testing Workflow ([Jon Loomer](https://www.jonloomer.com/meta-creative-testing/)) · Minimum Budget Formula ([Stackmatix](https://www.stackmatix.com/blog/meta-ads-minimum-daily-budget-2026)) · Breakeven ROAS ([Stackmatix](https://www.stackmatix.com/blog/break-even-roas)) · MER ([EightX](https://eightx.co/blog/blended-roas-vs-breakeven-mer)) · Awareness Levels ([Succession](https://succession.media/guides/schwartz-awareness-levels-meta-ads/)) · UTMs ([AdManage](https://admanage.ai/blog/utm-parameters-for-facebook-ads)) · Value Equation ([Hormozi](https://alexhormozi.wiki/frameworks/value-equation-explained)).
+24. `[PR]` **Field checklist of 19 heuristics:** @Lonamkt_, ["Como vencer no Meta Ads"](https://x.com/Lonamkt_/status/2130069777452290297) (X, 7 Dec 2026). Restated in our own words and mapped to evidence in [field-playbook.md](field-playbook.md); the original text and images belong to the author and are not redistributed here. Read December 2026.
 
 ---
 

@@ -8,7 +8,7 @@ Checklist & scoring adapted from claude-ads (MIT, © 2026 agricidaniel / tododei
 1. **Context:** `ads_get_ad_accounts` → select account (ask if >1). Pull `ads_insights_advertiser_context`.
 2. **Pull live data** (validate fields via `ads_get_field_context` first; cap pagination and report truncation):
    - `ads_get_ad_entities level=campaign|adset|ad date_preset=last_28d` with spend, impressions, reach, frequency, link CTR, CPC, CPM, results, cost per result, `effective_status`, learning status, delivery fatigue flags (`Creative Limited` / `Creative Fatigue`), **`advantage_state_info`** (all 4 subfields), and attribution specs.
-   - `ads_get_datasets` → `ads_get_dataset_details`, `ads_get_dataset_quality` (EMQ), `ads_get_dataset_stats`. Confirm Data Source Categories (`Core Setup`) if in Health & Wellness.
+   - `ads_get_datasets` → `ads_get_dataset_details`, `ads_get_dataset_quality` (EMQ), `ads_get_dataset_stats`. Compare `server_last_fired_time` with `last_fired_time` and split events per day by `aggregation=event_source` to catch a server feed that stopped. Confirm Data Source Categories (`Core Setup`) if in Health & Wellness.
    - `ads_insights_performance_trend`, `ads_insights_anomaly_signal`, `ads_insights_industry_benchmark`, `ads_insights_auction_ranking_benchmarks`.
    - `ads_get_errors`, `ads_account_get_activity_logs` (filter specifically for the **5 deterministic learning-reset triggers**: targeting edits, creative adds/edits, optimization event changes, bid strategy changes, and pauses ≥7 days), `ads_get_opportunity_score`.
    - Creatives & Catalogs: `ads_get_creatives` (formats, count per ad set, `degrees_of_freedom_spec` opt-outs, age); for e-commerce DPA run `scripts/catalog_qa.py` alongside `ads_catalog_get_diagnostics` and `ads_catalog_get_dynamic_ads_health`.
@@ -17,6 +17,7 @@ Checklist & scoring adapted from claude-ads (MIT, © 2026 agricidaniel / tododei
    - **Important schema rule:** Compliance checks (`C01`–`C03`) are scored inside `"category": "structure"` (use `"category": "structure"` explicitly; `audit_score.py` also accepts `"compliance"` as an alias mapped into `"structure"` with an informative note).
 5. **Present:** Score (provisional if any check is `unknown` or category missing), check & category coverage, Quick wins (`fix_minutes <= 15`), missing evidence, and prioritized recommendations. Save only to an explicitly agreed path.
    - No active campaigns? Skip to setup readiness (pixel/CAPI, EMQ, domain, Page/IG/WhatsApp, billing/taxes, catalog) and recommend `/grill-my-ads`.
+6. **Optional field pass:** when the user asks which good practices the account applies, or wants the landing pages reviewed, run the unscored 19-heuristic [field playbook](field-playbook.md) after the score.
 
 ---
 
@@ -32,6 +33,8 @@ Checklist & scoring adapted from claude-ads (MIT, © 2026 agricidaniel / tododei
 | M05 | High | Domain verified in Business Manager and **Data Source Categories (`Core Setup`)** checked for unexpected Health & Wellness restrictions |
 | M07 | High | Standard events used cleanly (`Purchase`, `Lead`, `LeadSubmitted`, `InitiateCheckout`) |
 | M10 | Medium | Event freshness meets funnel lag SLA; for DPA/Catalog, `catalog_qa.py` confirms **≥90% `content_ids` match rate** and **≤20% out-of-stock** |
+| M-SG1 | Critical | **Server feed alive:** `server_last_fired_time` keeps pace with `last_fired_time` and the daily `event_source` split shows no day where server events drop to zero while browser events continue (a site endpoint answering 2xx is not evidence that Meta received the event) |
+| M-SG2 | High | **Optimization event means the outcome:** it fires on the confirmed result; when it fires on a tap (outbound or "join group" button), results are reconciled with the real outcome count and any `results > landing page views` is explained |
 
 ### Creative (`"category": "creative"`, weight 30%)
 | ID | Sev | Pass rule |

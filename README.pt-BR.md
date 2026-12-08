@@ -24,7 +24,7 @@
 | `/grill-my-ads` ou `create` | Revisa o plano, cria objetos pausados, confere os rascunhos e apresenta prévias para uma aprovação separada de ativação. |
 | `/grill-my-ads --repo` | Pesquisa o projeto com sua autorização e pode gerar um vídeo de demonstração a partir do código. |
 | `/grill-my-ads doctor` | Verifica ambiente, recursos do conector e visibilidade de regras nativas. |
-| `/grill-my-ads audit` | Mostra evidências, cobertura, nota quando a base permite e correções priorizadas. |
+| `/grill-my-ads audit` | Mostra evidências, cobertura, nota quando a base permite e correções priorizadas. Se você pedir, confere a conta e as páginas de destino contra [19 heurísticas de campo](references/field-playbook.md). |
 | `/grill-my-ads roi` | Cruza gasto do Meta com checkout ou CRM e mostra a cobertura da junção junto às métricas. |
 | `/grill-my-ads report` ou `test` | Compara períodos equivalentes, analisa criativos e etapas do CRM ou prepara um teste com critérios de evidência. |
 
@@ -86,6 +86,7 @@ Baseado em ideias de:
 - [claude-ads](https://github.com/Hainrixz/claude-ads) (MIT)
 - [latent-spaces/brag](https://github.com/latent-spaces/brag) (MIT)
 - a técnica [grilling](https://github.com/mattpocock/skills) do Matt Pocock
+- o checklist ["Como vencer no Meta Ads"](https://x.com/Lonamkt_/status/2130069777452290297) de @Lonamkt_, reescrito com crédito no [playbook de campo](references/field-playbook.md)
 - e outros projetos.
 
 Veja [LICENSES.md](LICENSES.md).
