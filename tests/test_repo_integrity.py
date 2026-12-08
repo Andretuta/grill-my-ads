@@ -161,6 +161,15 @@ class RepoIntegrity(unittest.TestCase):
         orphans = [str(doc.relative_to(ROOT)) for doc in expected_docs if doc.resolve() not in visited]
         self.assertEqual(orphans, [], "Orphaned Markdown files unreachable from SKILL.md:\n" + "\n".join(orphans))
 
+    def test_field_playbook_lists_19_heuristics_and_real_scripts(self):
+        text = (ROOT / "references" / "field-playbook.md").read_text(encoding="utf-8")
+        numbered = re.findall(r"(?m)^\| (\d{1,2}) \|", text)
+        self.assertEqual(numbered, [str(n) for n in range(1, 20)])
+        named_scripts = set(re.findall(r"`([a-z_]+\.py)`", text))
+        self.assertGreater(len(named_scripts), 0)
+        missing = sorted(name for name in named_scripts if not (ROOT / "scripts" / name).is_file())
+        self.assertEqual(missing, [], f"field-playbook.md names scripts that do not exist: {missing}")
+
     def test_skill_md_conciseness(self):
         lines = (ROOT / "SKILL.md").read_text(encoding="utf-8").splitlines()
         self.assertLessEqual(len(lines), 80, f"SKILL.md has {len(lines)} lines (max 80)")
